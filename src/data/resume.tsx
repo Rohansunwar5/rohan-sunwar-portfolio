@@ -8,30 +8,32 @@ export const DATA = {
   location: "Bangalore, Karnataka",
   locationLink: "https://www.google.com/maps/place/sanfrancisco",
   description:
-    "Software Engineer. I love building things and helping people. Very active on Twitter.",
+    "Full Stack Engineer. I love building scalable products and helping clients turn ideas into shipped software.",
   summary:
-    "I am a Software Engineer with expertise in backend development. I previously founded Vesitora, worked on high-impact projects for startups and government NDA initiatives, and completed numerous freelance projects with consistently satisfactory reviews. These experiences have honed my ability to deliver efficient, scalable solutions tailored to diverse requirements.",
-  avatarUrl: "https://media.licdn.com/dms/image/v2/D5603AQF-5KapOAbQYg/profile-displayphoto-shrink_800_800/B56ZPfQsxHHoAg-/0/1734617517589?e=1740009600&v=beta&t=-NetUar_SD8ZmYSusPR5BBwK_QS_kvrmHUuyzq9ctO8",
+    "I am a Full Stack Engineer who has delivered 15+ client projects across startups and mid-size companies, owning architecture, sprint planning, and deployment with React, Node.js, MongoDB, and AWS. I built Kria, a multi-tenant sports management platform, engineered gamified event platforms for enterprise clients like Flipkart and Intuit, and served as a founding engineer on a confidential government project where I cut API response times by 90% and shipped a real-time intelligence pipeline used by law enforcement.",
+  avatarUrl: "/profile-pic.jpg",
   skills: [
-    "Javascript",
+    "JavaScript",
+    "TypeScript",
     "React",
     "Next.js",
-    "Typescript",
     "Node.js",
+    "Express.js",
     "Python",
-    "AWS",
-    "Go",
-    "Postgres",
-    "Docker",
     "Java",
-    "C++",
+    "MongoDB",
+    "PostgreSQL",
+    "AWS",
+    "Docker",
+    "Tailwind CSS",
+    "GraphQL",
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "hello@example.com",
+    email: "rohansunwar5@gmail.com",
     tel: "+123456789",
     social: {
       GitHub: {
@@ -67,28 +69,40 @@ export const DATA = {
 
   work: [
     {
-      company: "Workplay Studio",
-      href: "https://atomic.finance",
+      company: "Arohance",
+      href: "https://www.kria.club",
       badges: [],
-      location: "Remote",
-      title: "Backend Engineer",
-      logoUrl: "https://media.licdn.com/dms/image/v2/C4E0BAQE7oR4g67V9zw/company-logo_200_200/company-logo_200_200/0/1630638997540?e=1742428800&v=beta&t=5tzulNCWkRCG9YOhYy6sFMlGkrkvcDCZ3q63Ks0sM_k",
-      start: "Aug 2024",
-      end: "Present",
+      location: "Bangalore, India",
+      title: "Full Stack Engineer",
+      logoUrl: "/",
+      start: "Apr 2025",
+      end: "Jan 2026",
       description:
-        "Developed scalable backend architecture that supports game transferability, allowing developers to easily integrate and expand game ecosystem across different web environments. Developed comprehensive admin panel with advanced analytics, delivering actionable insights into user engagement and platform performance metrics. Executed successfully managing a complex code rollback, demonstrating advanced troubleshooting skills and effective cross-team communication during high-pressure technical challenge.",
+        "Directed end-to-end delivery of 15+ client projects for startups and mid-size companies, owning architecture decisions, sprint planning, and full-stack deployment (React, Node.js, MongoDB, AWS), averaging 2–3 concurrent projects at any given time. Served as the primary technical point of contact for clients, translating business requirements into scalable system designs and managing delivery timelines from kick-off through production release. Concurrently built Kria (www.kria.club), a multi-tenant sports management platform supporting tournaments, auctions, payments, live scoreboards, and end-to-end event operations, designed as an all-in-one scalable product platform.",
     },
     {
-      company: "Government contract",
+      company: "Workplay Studio",
+      href: "",
+      badges: [],
+      location: "Bangalore, India",
+      title: "Full Stack Engineering Intern",
+      logoUrl: "https://media.licdn.com/dms/image/v2/C4E0BAQE7oR4g67V9zw/company-logo_200_200/company-logo_200_200/0/1630638997540?e=1742428800&v=beta&t=5tzulNCWkRCG9YOhYy6sFMlGkrkvcDCZ3q63Ks0sM_k",
+      start: "Sep 2024",
+      end: "Apr 2025",
+      description:
+        "Engineered gamified event platforms for enterprise clients Flipkart and Intuit, serving 800 attendees and 150 concurrent office users respectively, delivering real-time interactive experiences with zero critical failures. Architected a scalable MERN stack backend supporting cross-environment game transferability, enabling Flipkart and Intuit to integrate the game ecosystem into their events without custom re-engineering. Collaborated within a team of 4 engineers, contributing to code reviews and sprint ceremonies; managed a high-pressure production rollback that fully restored service with minimal downtime.",
+    },
+    {
+      company: "Confidential Gov. Project",
       badges: [],
       href: "",
-      location: "Remote",
-      title: "Software Engineer",
+      location: "New Delhi, India",
+      title: "Founding Engineer",
       logoUrl: "/",
-      start: "April 2024",
-      end: "December 2024",
+      start: "Apr 2024",
+      end: "Oct 2024",
       description:
-      "Architected and executed breakthrough performance optimization strategy, dramatically reducing API response time by 90% – transforming execution from a cumbersome 39 seconds to a lightning-fast 3 seconds, significantly enhancing system responsiveness and user experience.  Engineered comprehensive backend redesign, implementing advanced scalability protocols and architectural patterns to optimize web application infrastructure and development efficiency . Developed cutting-edge data extraction ecosystem using Node.js and Puppeteer, creating robust web scraping solutions with precision-driven, real-time data retrieval",
+        "Reduced API response time by 90% (39s → 3s) through query optimization, caching strategies, and a comprehensive backend redesign, directly improving responsiveness for law enforcement users, including Gujarat Police. Architected and deployed a cloud-native AWS infrastructure using ECS, EKS, ALB, and IAC tooling to orchestrate rotating services and detect same-machine IP requests via fingerprinting at scale. Developed a real-time intelligence data pipeline using Node.js and Puppeteer, actively used by government officials — the system directly contributed to solving a criminal case. Designed a microservices architecture with advanced scalability protocols to handle high-concurrency government workloads, ensuring reliability and security across sensitive production environments.",
     },
     {
       company: "Breathing Ai",
@@ -152,17 +166,16 @@ export const DATA = {
       dates: "Jan 2024 - Feb 2024",
       active: true,
       description:
-        "Developed a cutting-edge SaaS productivity platform. Synthify enables users to create private and collaborative workspaces with features like real-time cursor tracking and live editing for seamless collaboration. Inspired by Notion but enhanced with instant updates and dynamic teamwork capabilities, Synthify redefines productivity and team collaboration.",
+        "Launched a production-grade SaaS productivity platform featuring real-time collaborative workspaces with live cursor tracking and multi-user live editing. Inspired by Notion and enhanced with instant synchronization and dynamic teamwork capabilities, Synthify redefines productivity and team collaboration.",
       technologies: [
-        "Next.js",
+        "Next.js 13",
+        "React",
         "Typescript",
-        "Drizzle",
+        "Drizzle ORM",
         "Supabase",
-        "Sockets",
+        "WebSockets",
         "TailwindCSS",
         "Stripe",
-        "Shadcn UI",
-        "Magic UI",
       ],
       links: [
         {
@@ -181,44 +194,150 @@ export const DATA = {
         "",
     },
     {
-      title: "Rocket Sleeves",
-      href: "https://rocketsleeves.com",
-      dates: "June 2024 - July 2024",
+      title: "Daadi's",
+      href: "https://www.daadis.in",
+      dates: "2025",
       active: true,
       description:
-        "Designed, developed and solid animated UI components for my client.",
+        "Built a full e-commerce storefront for a traditional Indian food brand, selling ghee, sweets, snacks, and spice blends. Features a product catalog with category filtering, cart and checkout flow, and promotional banners, wrapped in a warm, conversion-focused design.",
       technologies: [
         "React",
-        "Typescript",
-        "MongoDb",
+        "Next.js",
         "Node.js",
+        "MongoDB",
         "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
       ],
       links: [
         {
           type: "Website",
-          href: "https://rocketsleeves.com/",
+          href: "https://www.daadis.in",
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/RocketSleeves.png",
+      image: "/projects/daadis.png",
+      video: "",
+    },
+    {
+      title: "Urbanvana",
+      href: "https://www.urbanvana.com",
+      dates: "2025",
+      active: true,
+      description:
+        "Developed an e-commerce platform for aeroponic home grow towers, letting customers buy indoor growing systems for year-round fresh produce. Includes product showcases, an educational 'how it works' flow, and a clean, nature-forward storefront.",
+      technologies: [
+        "React",
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://www.urbanvana.com",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/urbanvana.png",
+      video: "",
+    },
+    {
+      title: "Kultivated Karats",
+      href: "",
+      dates: "2025",
+      active: true,
+      description:
+        "Designed and built an e-commerce experience for a lab-grown diamond jewellery brand, emphasizing sustainability and timeless design. Features an elegant product catalog, collection browsing, search, and an editorial, fashion-led aesthetic.",
+      technologies: [
+        "React",
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "TailwindCSS",
+      ],
+      links: [],
+      image: "/projects/kultivated-karats.png",
+      video: "",
+    },
+    {
+      title: "Ksheerabdhi",
+      href: "https://www.ksheerabdhi.in",
+      dates: "2025",
+      active: true,
+      description:
+        "Built a corporate landing site for an investment and wealth advisory firm, positioning their smart-investment services. The site connects individuals and businesses with trusted networks, with clear calls to action, service highlights, and a polished, trust-building design.",
+      technologies: [
+        "React",
+        "Next.js",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://www.ksheerabdhi.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/ksherbidi.png",
+      video: "",
+    },
+    {
+      title: "Synergy Chemicals",
+      href: "https://synergychemicals.in",
+      dates: "2025",
+      active: true,
+      description:
+        "Developed a corporate website for a chemical supplier, presenting them as a trusted partner in the chemical industry. Includes a product list, company information, and contact flows, with a bold, science-driven visual identity.",
+      technologies: [
+        "React",
+        "Next.js",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://synergychemicals.in",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/synergy.png",
+      video: "",
+    },
+    {
+      title: "Shalicon",
+      href: "https://shaliconinfra.com",
+      dates: "2025",
+      active: true,
+      description:
+        "Built a portfolio site for an architecture and infrastructure studio under the tagline 'Curating Infinite Spaces'. Showcases their projects with immersive imagery, refined typography, and a minimal, premium layout that lets the work speak.",
+      technologies: [
+        "React",
+        "Next.js",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://shaliconinfra.com",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/shalicon.png",
       video: "",
     },
     {
       title: "Nomads Lane",
       href: "http://travel-website-uipg.vercel.app",
-      dates: "November 2024 - December 2024",
+      dates: "Nov 2024 - Dec 2024",
       active: true,
       description:
-        "I developed a sleek and user-friendly static website for a travel agency client, designed to showcase their services, destinations, and travel packages. The site features an intuitive layout, vibrant imagery, and responsive design, ensuring seamless navigation across devices. It highlights key destinations, customer testimonials, and contact information, creating an engaging experience for potential travelers.",
+        "Developed a sleek, responsive website for a travel agency showcasing Himalayan and Arunachal Pradesh destinations, services, and travel packages. Features curated local guides, custom itineraries, vibrant imagery, and an engaging experience that turns trips into lasting memories.",
       technologies: [
-        "Nextjs",
+        "Next.js",
         "Typescript",
         "TailwindCSS",
         "Shadcn UI",
-        "Acertinity UI",
+        "Aceternity UI",
       ],
       links: [
         {
@@ -232,36 +351,8 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/NomadsLane.png",
+      image: "/projects/nomads-lane.png",
       video: "",
-    },
-    {
-      title: "Crowd-Funding",
-      href: "https://crowdfunding-gamma-blue.vercel.app",
-      dates: "April 2023 - March 2024",
-      active: true,
-      description:
-        "Developed an CrowdFunding platform where users can donate to campaigns using crypto, with the help of Meta Mask",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "TailwindCSS",
-        "Shadcn UI",
-        "Solidity",
-        "Clerk",
-        "Meta Mask",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/Rohansunwar5/fundraiser",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/CrowdFunding.png",
-      video:
-        "",
     },
   ],
   hackathons: [
