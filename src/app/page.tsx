@@ -1,6 +1,5 @@
 import { MaskText } from "@/components/motion/mask-text";
 import { DescriptionRows } from "@/components/sections/description-rows";
-import { DragRow } from "@/components/sections/drag-row";
 import { Hero } from "@/components/sections/hero";
 import { LargeTicker } from "@/components/sections/large-ticker";
 import { ListColumns } from "@/components/sections/list-columns";
@@ -61,18 +60,10 @@ export default function Page() {
         />
         <div className="mt-24 md:mt-32">
           <ParallaxGrid
-            assets={projects.flatMap((p) => (p.asset ? [{ alt: `${p.title} screenshot`, asset: p.asset }] : []))}
+            // Featured only: three tiles make one even, staggered row across the three columns.
+            assets={projects.flatMap((p) => (p.featured && p.asset ? [{ alt: `${p.title} screenshot`, asset: p.asset }] : []))}
           />
         </div>
-      </section>
-
-      <section id="clients" className="py-[140px] md:py-[180px]">
-        <h2 className="label mb-10 px-4 text-text-subtle md:px-6">Client work</h2>
-        <DragRow
-          items={projects
-            .filter((p) => !p.featured)
-            .map((p) => ({ title: p.title, type: p.type, href: p.links[0]?.href, asset: p.asset }))}
-        />
       </section>
 
       <LargeTicker text="Platforms · Integrations · Marketplaces · " />

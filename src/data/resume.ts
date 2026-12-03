@@ -134,16 +134,6 @@ export const DATA: {
       ],
     },
     {
-      slug: "daadis",
-      title: "Daadi's",
-      type: "E-commerce",
-      year: "2025",
-      description:
-        "Storefront for a traditional Indian food brand: catalog with category filtering, cart and checkout, and promotional banners.",
-      featured: false,
-      links: [{ label: "Website", href: "https://www.daadis.in" }],
-    },
-    {
       slug: "urbanvana",
       title: "Urbanvana",
       type: "E-commerce",
@@ -152,59 +142,6 @@ export const DATA: {
         "Store for aeroponic home grow towers, with product showcases and an educational how-it-works flow.",
       featured: false,
       links: [{ label: "Website", href: "https://www.urbanvana.com" }],
-    },
-    {
-      slug: "kultivated-karats",
-      title: "Kultivated Karats",
-      type: "E-commerce",
-      year: "2025",
-      description:
-        "Lab-grown diamond jewellery store with collection browsing, search and an editorial, fashion-led design.",
-      featured: false,
-      links: [],
-    },
-    {
-      slug: "ksheerabdhi",
-      title: "Ksheerabdhi",
-      type: "Corporate site",
-      year: "2025",
-      description:
-        "Landing site for an investment and wealth advisory firm, built around clear calls to action and trust.",
-      featured: false,
-      links: [{ label: "Website", href: "https://www.ksheerabdhi.in" }],
-    },
-    {
-      slug: "synergy",
-      title: "Synergy Chemicals",
-      type: "Corporate site",
-      year: "2025",
-      description:
-        "Website for a chemical supplier: product list, company information and contact flows.",
-      featured: false,
-      links: [{ label: "Website", href: "https://synergychemicals.in" }],
-    },
-    {
-      slug: "shalicon",
-      title: "Shalicon",
-      type: "Studio portfolio",
-      year: "2025",
-      description:
-        "Portfolio for an architecture and infrastructure studio, with immersive imagery and a minimal, premium layout.",
-      featured: false,
-      links: [{ label: "Website", href: "https://shaliconinfra.com" }],
-    },
-    {
-      slug: "nomads-lane",
-      title: "Nomads Lane",
-      type: "Travel agency site",
-      year: "2024",
-      description:
-        "Responsive site for a travel agency covering Himalayan and Arunachal Pradesh destinations and packages.",
-      featured: false,
-      links: [
-        { label: "Website", href: "https://travel-website-uipg.vercel.app/" },
-        { label: "Source", href: "https://github.com/Rohansunwar5/travel-website" },
-      ],
     },
   ],
   skills: [

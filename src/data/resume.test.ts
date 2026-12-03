@@ -28,12 +28,15 @@ test("APM is a target, not a title", () => {
   assert.doesNotMatch(DATA.description, /^Associate Product Manager/);
 });
 
-test("projects", () => {
+test("projects: featured first, minor client sites left out", () => {
+  assert.deepEqual(
+    DATA.projects.map((p) => p.slug),
+    ["tazmify", "kria", "synthify", "urbanvana"]
+  );
   assert.deepEqual(
     DATA.projects.filter((p) => p.featured).map((p) => p.slug),
     ["tazmify", "kria", "synthify"]
   );
-  assert.equal(DATA.projects.filter((p) => !p.featured).length, 7);
 });
 
 test("education", () => {

@@ -2,14 +2,12 @@
 
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { Draggable } from "gsap/Draggable";
-import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, Draggable, InertiaPlugin);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-export { Draggable, gsap, ScrollTrigger, SplitText, useGSAP };
+export { gsap, ScrollTrigger, SplitText, useGSAP };
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 export const REDUCED = "(prefers-reduced-motion: reduce)";
