@@ -1,46 +1,39 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
+import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Blog",
-  description: "My thoughts on software development, life, and more.",
+  title: "Writing",
+  description: "Notes on building products: engineering, discovery and the move into product management.",
 };
-
-const BLUR_FADE_DELAY = 0.04;
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
 
   return (
-    <section>
-      <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="font-medium text-2xl mb-8 tracking-tighter">blog</h1>
-      </BlurFade>
-      {posts
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post, id) => (
-          <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
-            <Link
-              className="flex flex-col space-y-1 mb-4"
-              href={`/blog/${post.slug}`}
-            >
-              <div className="w-full flex flex-col">
-                <p className="tracking-tight">{post.metadata.title}</p>
-                <p className="h-6 text-xs text-muted-foreground">
-                  {post.metadata.publishedAt}
-                </p>
-              </div>
-            </Link>
-          </BlurFade>
-        ))}
+    <section className="min-h-[100svh] px-4 pb-[140px] pt-[180px] md:px-6 md:pb-[180px]">
+      <h1 className="mb-16 font-serif text-display-l text-fg">Writing</h1>
+      <ul>
+        {posts
+          .sort((a, b) => (new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1))
+          .map((post) => (
+            <li key={post.slug} className="border-t border-border-subtle last:border-b">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group grid grid-cols-12 gap-x-4 py-8 md:gap-x-6"
+                data-cursor="View"
+              >
+                <span className="col-span-12 font-serif text-display-m text-fg transition-colors duration-300 group-hover:text-bg-highlight md:col-span-7">
+                  {post.metadata.title}
+                </span>
+                <span className="col-span-12 mt-4 md:col-span-4 md:col-start-9 md:mt-2">
+                  <span className="label block text-text-subtle">{formatDate(post.metadata.publishedAt)}</span>
+                  <span className="mt-2 block text-small text-text-regular">{post.metadata.summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+      </ul>
     </section>
   );
 }

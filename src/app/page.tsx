@@ -1,219 +1,101 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
-import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { MaskText } from "@/components/motion/mask-text";
+import { DescriptionRows } from "@/components/sections/description-rows";
+import { DragRow } from "@/components/sections/drag-row";
+import { Hero } from "@/components/sections/hero";
+import { LargeTicker } from "@/components/sections/large-ticker";
+import { ListColumns } from "@/components/sections/list-columns";
+import { ParallaxGrid } from "@/components/sections/parallax-grid";
+import { StatRows } from "@/components/sections/stat-rows";
+import { WorkList } from "@/components/sections/work-list";
 import { DATA } from "@/data/resume";
-import Link from "next/link";
-import Markdown from "react-markdown";
+import { resolveAsset } from "@/lib/assets";
 
-const BLUR_FADE_DELAY = 0.04;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Page() {
+  // Featured projects lead DATA.projects, so this order is the work list's order too.
+  const projects = DATA.projects.map((p) => ({ ...p, asset: resolveAsset(`projects/${p.slug}`) }));
+
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]} 👋`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
-          </div>
-        </div>
-      </section>
-      <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
+    <>
+      <Hero heroAsset={resolveAsset("art/hero")} projects={projects} headline={DATA.headline} intro={DATA.intro} />
+
+      <section id="about" className="px-4 py-[140px] md:px-6 md:py-[180px]">
+        <div className="grid grid-cols-12 gap-x-4 md:gap-x-6">
+          <p className="label col-span-12 mb-6 text-text-subtle md:col-span-3 md:mb-0 md:pt-4">About</p>
+          <MaskText className="col-span-12 max-w-[26ch] font-serif text-display-l text-fg md:col-span-9">
             {DATA.summary}
-          </Markdown>
-        </BlurFade>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          {DATA.work.map((work, id) => (
-            <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
-              <ResumeCard
-                key={work.company}
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
-                description={work.description}
-              />
-            </BlurFade>
-          ))}
+          </MaskText>
+        </div>
+        <div className="mt-24 md:mt-32">
+          <StatRows stats={DATA.stats} />
         </div>
       </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
-            <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={`${education.start} - ${education.end}`}
-              />
-            </BlurFade>
-          ))}
+
+      <section id="experience" className="px-4 py-[140px] md:px-6 md:py-[180px]">
+        <h2 className="label mb-10 text-text-subtle">Experience</h2>
+        <DescriptionRows
+          rows={DATA.work.map((r, i) => ({
+            statement: r.statement,
+            label: `${r.company} · ${r.start} – ${r.end}`,
+            title: r.title,
+            body: r.body,
+            asset: r.slot ? resolveAsset(r.slot) : null,
+            index: pad(i + 1),
+          }))}
+        />
+      </section>
+
+      <section id="work" className="px-4 py-[140px] md:px-6 md:py-[180px]">
+        <h2 className="label mb-10 text-text-subtle">Selected work</h2>
+        <WorkList
+          items={projects.map((p, i) => ({
+            slug: p.slug,
+            index: pad(i + 1),
+            title: p.title,
+            type: p.type,
+            year: p.year,
+            href: p.links[0]?.href, // no live site → no link
+            asset: p.asset,
+          }))}
+        />
+        <div className="mt-24 md:mt-32">
+          <ParallaxGrid
+            assets={projects.flatMap((p) => (p.asset ? [{ alt: `${p.title} screenshot`, asset: p.asset }] : []))}
+          />
         </div>
       </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
+
+      <section id="clients" className="py-[140px] md:py-[180px]">
+        <h2 className="label mb-10 px-4 text-text-subtle md:px-6">Client work</h2>
+        <DragRow
+          items={projects
+            .filter((p) => !p.featured)
+            .map((p) => ({ title: p.title, type: p.type, href: p.links[0]?.href, asset: p.asset }))}
+        />
       </section>
-      <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
+
+      <LargeTicker text="Platforms · Integrations · Marketplaces · " />
+
+      <section id="capabilities" data-theme="invert" className="bg-bg px-4 py-[140px] text-text-regular md:px-6 md:py-[180px]">
+        <h2 className="label mb-10 text-text-subtle">Capabilities</h2>
+        <ListColumns
+          groups={DATA.skills}
+          footer={
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <p className="label text-text-subtle">Education</p>
+              {DATA.education.map((e) => (
+                <div key={e.degree}>
+                  <p className="text-body text-fg">{e.degree}</p>
+                  <p className="mt-1 text-small text-text-subtle">
+                    {e.school} · {e.start} – {e.end}
+                  </p>
                 </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Check out my latest work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <ProjectCard
-                  href={project.href}
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  dates={project.dates}
-                  tags={project.technologies}
-                  image={project.image}
-                  video={project.video}
-                  links={project.links}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  What got me into it 
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I like building things
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                During my time at university, I actively participated in numerous coding competitions and hackathons, where I collaborated with passionate individuals to build innovative products from scratch. These experiences were inspiring, as they showcased the potential to create impactful solutions that could be used by many people.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          {/* <BlurFade delay={BLUR_FADE_DELAY * 14}>
-            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
-                <BlurFade
-                  key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
-                >
-                  <HackathonCard
-                    title={project.title}
-                    description={project.description}
-                    location={project.location}
-                    dates={project.dates}
-                    image={project.image}
-                    links={project.links}
-                  />
-                </BlurFade>
               ))}
-            </ul>
-          </BlurFade> */}
-        </div>
-      </section>
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <div className="space-y-3">
-              <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get in Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a dm{" "}
-                <Link
-                  href={DATA.contact.social.X.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  with a direct question on twitter
-                </Link>{" "}
-                and I&apos;ll respond whenever I can. I will ignore all
-                soliciting.
-              </p>
             </div>
-          </BlurFade>
-        </div>
+          }
+        />
       </section>
-    </main>
+    </>
   );
 }

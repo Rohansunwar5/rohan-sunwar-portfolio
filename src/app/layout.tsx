@@ -1,16 +1,20 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { Cursor } from "@/components/shell/cursor";
+import { PRELOAD_SCRIPT, Preloader } from "@/components/shell/preloader";
+import { SiteFooter } from "@/components/shell/site-footer";
+import { SiteHeader } from "@/components/shell/site-header";
 import { DATA } from "@/data/resume";
+import { resolveAsset } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import fs from "node:fs";
+import path from "node:path";
 import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -42,10 +46,6 @@ export const metadata: Metadata = {
     title: `${DATA.name}`,
     card: "summary_large_image",
   },
-  verification: {
-    google: "",
-    yandex: "",
-  },
 };
 
 export default function RootLayout({
@@ -53,20 +53,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const resumeHref = fs.existsSync(path.join(process.cwd(), "public", "resume.pdf")) ? "/resume.pdf" : undefined;
+  const projects = DATA.projects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    href: `/#project-${p.slug}`,
+    asset: resolveAsset(`projects/${p.slug}`),
+  }));
+
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
-          fontSans.variable
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
-            <Navbar />
-          </TooltipProvider>
-        </ThemeProvider>
+    // suppressHydrationWarning: the head script may set data-preloaded before React hydrates.
+    <html lang="en" className={cn(serif.variable, sans.variable, mono.variable)} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
+        <noscript>
+          <style>{".preloader{display:none}"}</style>
+        </noscript>
+      </head>
+      <body className="min-h-screen bg-bg font-sans text-body text-text-regular antialiased">
+        <Cursor />
+        <SmoothScroll>
+          <Preloader />
+          <SiteHeader projects={projects} resumeHref={resumeHref} />
+          <main className="relative z-10 bg-bg">{children}</main>
+          <SiteFooter resumeHref={resumeHref} />
+        </SmoothScroll>
       </body>
     </html>
   );

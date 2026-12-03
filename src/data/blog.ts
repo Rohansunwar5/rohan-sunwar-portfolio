@@ -24,10 +24,7 @@ export async function markdownToHTML(markdown: string) {
     .use(remarkRehype)
     .use(rehypePrettyCode, {
       // https://rehype-pretty.pages.dev/#usage
-      theme: {
-        light: "min-light",
-        dark: "min-dark",
-      },
+      theme: "min-light", // articles are light (data-theme="invert")
       keepBackground: false,
     })
     .use(rehypeStringify)
