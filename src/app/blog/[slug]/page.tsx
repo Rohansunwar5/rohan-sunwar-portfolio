@@ -29,7 +29,7 @@ export default async function Blog({ params }: { params: { slug: string } }) {
   const post = await getPost(params.slug);
 
   return (
-    <article data-theme="invert" className="min-h-[100svh] bg-bg px-4 pb-[140px] pt-[180px] md:px-6 md:pb-[180px]">
+    <article className="card min-h-[100svh] bg-white px-5 pb-28 pt-36 md:px-6 md:pb-36">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -48,8 +48,8 @@ export default async function Blog({ params }: { params: { slug: string } }) {
         }}
       />
       <div className="mx-auto max-w-[680px]">
-        <p className="label text-text-subtle">{formatDate(post.metadata.publishedAt)}</p>
-        <h1 className="mt-4 font-serif text-display-l text-fg">{post.metadata.title}</h1>
+        <p className="label text-black/60">{formatDate(post.metadata.publishedAt)}</p>
+        <h1 className="display mt-5 text-[clamp(3.5rem,2rem+5vw,7rem)]">{post.metadata.title}</h1>
         <div className="prose mt-12 max-w-none" dangerouslySetInnerHTML={{ __html: post.source }} />
       </div>
     </article>

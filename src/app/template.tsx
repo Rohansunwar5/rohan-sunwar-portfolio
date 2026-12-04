@@ -29,7 +29,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div ref={overlay} aria-hidden className="pointer-events-none fixed inset-0 z-[80] hidden bg-bg" />
+      <div ref={overlay} aria-hidden className="pointer-events-none fixed inset-0 z-[80] hidden bg-black" />
       {children}
     </>
   );

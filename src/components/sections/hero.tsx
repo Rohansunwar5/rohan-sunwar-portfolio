@@ -1,111 +1,35 @@
-"use client";
+import { Sticker } from "@/components/sticker";
+import Image from "next/image";
+import bg from "../../../public/hero/Futuristic Blue Spline and Glass Star.png";
 
-import { Media } from "@/components/media";
-import { MaskText } from "@/components/motion/mask-text";
-import { Parallax } from "@/components/motion/parallax";
-import { Pill } from "@/components/pill";
-import type { Asset } from "@/lib/assets";
-import { cn } from "@/lib/utils";
-import { useState } from "react";
-
-type HeroProject = { slug: string; title: string; asset: Asset | null };
-
-const GLOW =
-  "radial-gradient(60% 50% at 60% 40%, rgb(88 77 255 / .45), transparent 70%), radial-gradient(circle at 50% 50%, #100037, #000 70%)";
-
-/** Depth #1: glow (slow), visual (mid, scales down), headline (fast, fades). Pills and intro stay put. */
-export function Hero({
-  heroAsset,
-  projects,
-  headline,
-  intro,
-}: {
-  heroAsset: Asset | null;
-  projects: HeroProject[];
-  headline: readonly [string, string];
-  intro: string;
-}) {
-  const [active, setActive] = useState<string | null>(null);
-  // Previews mount on first hover/focus, so first paint doesn't fetch every screenshot (touch rarely needs one).
-  const [seen, setSeen] = useState<string[]>([]);
-  const show = (slug: string) => {
-    setActive(slug);
-    setSeen((s) => (s.includes(slug) ? s : [...s, slug]));
-  };
-
+export function Hero() {
   return (
-    <section id="top" className="relative min-h-[100svh] overflow-hidden bg-bg">
-      <Parallax to={10} start="top top" className="absolute inset-0">
-        <div className="absolute inset-0" style={{ background: GLOW }} />
-      </Parallax>
+    <section
+      id="top"
+      className="card relative flex min-h-[calc(100svh-44px)] flex-col items-center justify-center bg-sky px-4 pb-14 pt-32"
+    >
+      <Image src={bg} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover object-[86%_50%] md:object-center" />
 
-      {/* Screen blend lets the glow show through the visual's dark areas, so the two layers read apart.
-          It sits on the layer itself: a transformed layer would isolate a blend set on the image inside it. */}
-      {heroAsset && (
-        <Parallax to={25} scale={[1, 0.92]} start="top top" className="absolute -inset-x-[5%] inset-y-0 mix-blend-screen">
-          <Media asset={heroAsset} alt="" sizes="100vw" priority />
-        </Parallax>
-      )}
-      <Parallax to={25} scale={[1, 0.92]} start="top top" className="absolute -inset-x-[5%] inset-y-0">
-        {projects.map(
-          (p) =>
-            p.asset &&
-            seen.includes(p.slug) && (
-              <div
-                key={p.slug}
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-[600ms] ease-out-expo",
-                  active === p.slug ? "opacity-100" : "opacity-0"
-                )}
-              >
-                <Media asset={p.asset} alt="" sizes="100vw" />
-                {/* Keeps the headline and the difference-blended header legible over light screenshots. */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/50" />
-              </div>
-            )
-        )}
-      </Parallax>
+      <div className="relative">
+        <h1 className="display text-[clamp(8rem,1rem+26vw,29rem)] leading-[0.8]">
+          Rohan<span className="sr-only"> Sunwar, product-minded engineer</span>
+        </h1>
+        <Sticker name="rocket" float className="absolute -left-[8%] -top-[12%] w-[15%]" />
+        <Sticker name="smiley" float className="absolute left-[48%] top-[4%] w-[14%] [animation-delay:-1s]" />
+        <Sticker name="laptop" float className="absolute -right-[11%] top-[44%] w-[17%] [animation-delay:-2s]" />
+        <Sticker name="check" float className="absolute -left-[6%] -bottom-[8%] w-[13%] [animation-delay:-3s]" />
+      </div>
 
-      {/* Softens the edge the drifting layers leave at the bottom of the section. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg to-transparent" />
-
-      <div className="relative grid min-h-[100svh] grid-cols-12 grid-rows-[auto_1fr_auto] gap-x-4 px-4 pb-10 pt-24 md:gap-x-6 md:px-6 md:pb-14">
-        <p className="col-span-12 max-w-[28ch] text-small text-text-regular md:col-span-4 md:col-start-9 md:justify-self-end">
-          {intro}
-        </p>
-
-        <ul className="col-span-12 flex flex-col items-start gap-1.5 self-center py-10 md:col-span-3" aria-label="Projects">
-          {projects.map((p, i) => (
-            <li
-              key={p.slug}
-              className={cn(i >= 4 && "max-md:hidden")}
-              onMouseEnter={() => show(p.slug)}
-              onMouseLeave={() => setActive(null)}
-              onFocus={() => show(p.slug)}
-              onBlur={() => setActive(null)}
-            >
-              <Pill href={`#project-${p.slug}`} size={24}>
-                {p.title}
-              </Pill>
-            </li>
-          ))}
-          <li>
-            <Pill href="#work" size={24} variant="outline">
-              All work
-            </Pill>
-          </li>
-        </ul>
-
-        <Parallax to={45} fade start="top top" className="col-span-12 self-end">
-          <h1 className="font-serif text-display-xl text-fg">
-            <MaskText as="span" className="block" introDelay={0}>
-              {headline[0]}
-            </MaskText>
-            <MaskText as="span" className="block md:pl-[calc(2/12*100%)]" introDelay={0.1}>
-              {headline[1]}
-            </MaskText>
-          </h1>
-        </Parallax>
+      <p aria-hidden className="relative mt-6 text-center text-[clamp(1.75rem,1rem+2.6vw,3.25rem)] font-medium tracking-[-0.02em]">
+        Product-minded engineer.
+      </p>
+      <div className="relative mt-8 flex flex-wrap justify-center gap-2">
+        <a href="#work" className="btn h-12 bg-white px-6">
+          View work
+        </a>
+        <a href="#contact" className="btn h-12 bg-white px-6">
+          Get in touch
+        </a>
       </div>
     </section>
   );

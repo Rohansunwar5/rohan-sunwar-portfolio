@@ -1,19 +1,17 @@
+import { Marquee } from "@/components/marquee";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { Cursor } from "@/components/shell/cursor";
-import { PRELOAD_SCRIPT, Preloader } from "@/components/shell/preloader";
 import { SiteFooter } from "@/components/shell/site-footer";
 import { SiteHeader } from "@/components/shell/site-header";
 import { DATA } from "@/data/resume";
-import { resolveAsset } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import fs from "node:fs";
 import path from "node:path";
 import "./globals.css";
 
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"] });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const display = Archivo({ subsets: ["latin"], variable: "--font-display", axes: ["wdth"], style: ["normal", "italic"] });
+const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", axes: ["opsz"] });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
@@ -48,34 +46,29 @@ export const metadata: Metadata = {
   },
 };
 
+const NEWS = ["Open to product management roles", `Based in ${DATA.location}`, "2+ years shipping platforms", "Let's talk"];
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const resumeHref = fs.existsSync(path.join(process.cwd(), "public", "resume.pdf")) ? "/resume.pdf" : undefined;
-  const projects = DATA.projects.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    href: `/#project-${p.slug}`,
-    asset: resolveAsset(`projects/${p.slug}`),
-  }));
+  const cta = resumeHref ? { label: "Resume", href: resumeHref } : { label: "Say hi", href: `mailto:${DATA.email}` };
 
   return (
-    // suppressHydrationWarning: the head script may set data-preloaded before React hydrates.
-    <html lang="en" className={cn(serif.variable, sans.variable, mono.variable)} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
-        <noscript>
-          <style>{".preloader{display:none}"}</style>
-        </noscript>
-      </head>
-      <body className="min-h-screen bg-bg font-sans text-body text-text-regular antialiased">
-        <Cursor />
+    <html lang="en" className={cn(display.variable, sans.variable, mono.variable)}>
+      <body className="min-h-screen bg-black font-sans text-black antialiased">
         <SmoothScroll>
-          <Preloader />
-          <SiteHeader projects={projects} resumeHref={resumeHref} />
-          <main className="relative z-10 bg-bg">{children}</main>
+          <Marquee gap="gap-8 pr-8" className="label h-7 bg-lilac [--marquee:50s]">
+            {NEWS.map((t) => (
+              <span key={t} className="shrink-0">
+                {t}.
+              </span>
+            ))}
+          </Marquee>
+          <SiteHeader cta={cta} />
+          <main className="flex flex-col gap-2 px-2 pt-2">{children}</main>
           <SiteFooter resumeHref={resumeHref} />
         </SmoothScroll>
       </body>

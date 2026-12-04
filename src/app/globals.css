@@ -2,49 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens are RGB channels so Tailwind's /<alpha-value> works. Dark is the default. */
 @layer base {
-  :root {
-    --bg: 0 0 0;
-    --bg-subtle: 23 23 23;
-    --bg-highlight: 88 77 255;
-    --fg: 255 255 255;
-    --text-regular: 202 197 202;
-    --text-subtle: 147 143 148; /* neutral-60, not Metalab's #79767a: AA on black */
-    --border-bold: 255 255 255;
-    --border-subtle: 49 48 51;
-    --border-highlight: 88 77 255;
-    --button-bg: rgba(185, 185, 185, 0.2);
-  }
-
-  [data-theme="invert"] {
-    --bg: 255 255 255;
-    --bg-subtle: 237 241 245;
-    --fg: 0 0 0;
-    --text-regular: 49 48 51;
-    --text-subtle: 96 93 98;
-    --border-bold: 0 0 0;
-    --border-subtle: 199 199 199;
-    color: rgb(var(--text-regular));
-  }
-
   html {
-    background-color: rgb(var(--bg));
-  }
-
-  * {
-    @apply border-border-subtle;
+    background: #000;
   }
 
   ::selection {
-    background: rgb(var(--bg-highlight));
-    color: #fff;
+    background: #ffd731;
+    color: #000;
   }
 }
 
 @layer components {
+  /* Condensed poster face: Archivo at its narrowest width and heaviest weight. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 62.5%;
+    font-variation-settings: "wdth" 62.5;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+  }
+
   .label {
-    @apply font-mono text-label uppercase;
+    @apply text-[13px] font-semibold uppercase leading-none tracking-[0.02em];
+  }
+
+  .heading {
+    @apply text-balance text-[clamp(2.25rem,1.4rem+2.6vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.02em];
+  }
+
+  .btn {
+    @apply label inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-black px-5 transition-colors duration-200 hover:bg-yellow hover:text-black;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-[24px] md:rounded-[32px];
   }
 }
 
@@ -56,28 +50,4 @@ pre {
 
 pre [data-line] {
   padding: 0 1rem;
-}
-
-/* Preloader: skipped before paint by the inline head script; the failsafe hides it if JS never runs it. */
-[data-preloaded] .preloader {
-  display: none;
-}
-.preloader {
-  animation: preloader-failsafe 0s 4s forwards;
-}
-@keyframes preloader-failsafe {
-  to {
-    visibility: hidden;
-  }
-}
-
-/* The page stays put behind the open menu, with or without Lenis (reduced motion has none). */
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
-/* Custom cursor replaces the native one only over labelled targets. */
-.has-cursor [data-cursor],
-.has-cursor [data-cursor] * {
-  cursor: none;
 }

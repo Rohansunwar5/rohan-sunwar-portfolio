@@ -1,54 +1,73 @@
 import { Icons } from "@/components/icons";
-import { Pill } from "@/components/pill";
+import { NAV } from "@/data/nav";
 import { DATA } from "@/data/resume";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { LocalTime } from "./local-time";
 
-/**
- * Sticky under <main>, so the page scrolls up off it (curtain). Only on viewports taller than the
- * footer (it is ~530px at 390 wide): a stuck footer taller than the screen can never show its top.
- * The #contact anchor sits before it: measured on the stuck footer, an anchor scroll stops short.
- */
+const ICON = { github: Icons.github, linkedin: Icons.linkedin, x: Icons.x, email: Icons.email };
+
 export function SiteFooter({ resumeHref }: { resumeHref?: string }) {
   return (
-    <>
-      <div id="contact" />
-      <footer className="bottom-0 z-0 bg-bg px-4 pb-6 pt-24 text-fg md:px-6 md:pt-32 [@media(min-height:600px)]:sticky">
-        <p className="label text-text-subtle">Contact</p>
-        <a
-          href={`mailto:${DATA.email}`}
-          className="mt-6 inline bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat font-serif text-display-l transition-[background-size] duration-700 ease-out-expo hover:bg-[length:100%_1px]"
-        >
-          Let&apos;s build something worth shipping
-        </a>
-
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <a href={`mailto:${DATA.email}`} className="text-body-l hover:text-bg-highlight">
-            {DATA.email}
+    <footer className="flex flex-col gap-2 p-2">
+      <div className="grid gap-2 md:grid-cols-2">
+        <div className="card flex min-h-[260px] flex-col justify-between gap-10 bg-yellow p-7 md:p-10">
+          <p className="heading max-w-[16ch]">Based in Bangalore. Open to product roles.</p>
+          <p className="label">
+            Local time · <LocalTime />
+          </p>
+        </div>
+        <div className="card flex min-h-[260px] flex-col justify-between gap-10 bg-blue p-7 md:p-10">
+          <p className="heading max-w-[16ch]">Want the one-page version?</p>
+          <a
+            href={resumeHref ?? `mailto:${DATA.email}?subject=Resume%20request`}
+            className="btn w-fit bg-black text-white"
+          >
+            {resumeHref ? "Download resume" : "Ask for my resume"} <ArrowUpRight className="size-4" strokeWidth={2.25} />
           </a>
-          <div className="flex items-center gap-2">
-            {DATA.social.map((s) => {
-              const Icon = Icons[s.icon];
-              return (
-                <Pill key={s.name} variant="icon" href={s.url} aria-label={s.name} target="_blank" rel="noreferrer">
-                  <Icon className="size-3.5" />
-                </Pill>
-              );
-            })}
-            {resumeHref && (
-              <Pill href={resumeHref} variant="highlight" target="_blank" rel="noreferrer">
-                Resume
-              </Pill>
-            )}
-          </div>
         </div>
+      </div>
 
-        <div className="label mt-16 flex justify-between border-t border-border-subtle pt-4 text-text-subtle">
-          <LocalTime />
-          <span>
-            © {new Date().getFullYear()} {DATA.name}
-          </span>
+      <div className="grid gap-2 md:grid-cols-[auto_1fr]">
+        <ul className="grid grid-cols-4 gap-2 md:grid-cols-2">
+          {DATA.social.map((s) => {
+            const Icon = ICON[s.icon];
+            return (
+              <li key={s.name}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.name}
+                  className="card grid aspect-square place-items-center bg-white transition-colors hover:bg-yellow md:w-40"
+                >
+                  <Icon className="size-9 md:size-12" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="card grid gap-10 bg-green p-7 md:grid-cols-[1fr_auto] md:p-10">
+          <p className="display text-[clamp(2.75rem,1.5rem+4vw,5.5rem)]">
+            {DATA.name}.
+            <br />
+            <span className="italic">Product-minded engineer.</span>
+          </p>
+          <nav aria-label="Footer" className="md:row-span-2">
+            <ul className="space-y-1">
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="display -mx-1.5 rounded-lg px-1.5 pt-1 text-3xl transition-colors hover:bg-yellow md:text-4xl">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="label self-end">© {new Date().getFullYear()} {DATA.name}</p>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }
