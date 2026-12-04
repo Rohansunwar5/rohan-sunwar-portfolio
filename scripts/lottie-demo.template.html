@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero sticker animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, the portfolio hero's own voice
+   IDEA: a shelf of four toy stickers you can poke
+   PICTURE: the live stickers, 220px each
+   COLOUR and TYPE: flat #DCEBFF ground, black ink; Archivo condensed black for the title
+   LAYOUT: one centred row that wraps, a caption under each sticker */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#DCEBFF;color:#000;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;justify-items:center;gap:clamp(40px,6vw,72px);padding:clamp(28px,4vw,64px) 16px;width:100%}
+h1{margin:0;font-weight:900;font-stretch:62%;font-size:clamp(40px,7vw,52px);line-height:1.05;text-wrap:balance;text-align:center}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:64px 80px;max-width:1240px}
+figure{margin:0;display:grid;justify-items:center;gap:24px}
+.sticker{position:relative;width:min(220px,62vw);aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* The Lottie canvas has room around the art for the pop and the sparkles. */
+.stage{position:absolute;inset:-24.4%;pointer-events:none}
+figcaption{font-weight:600}
+p{margin:0;max-width:60ch;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hero sticker animations</h1>
+  <div class="row">
+    <figure><div class="sticker" data-name="rocket"><div class="stage"></div></div><figcaption>Rocket</figcaption></figure>
+    <figure><div class="sticker" data-name="smiley"><div class="stage"></div></div><figcaption>Smiley</figcaption></figure>
+    <figure><div class="sticker" data-name="laptop"><div class="stage"></div></div><figcaption>Laptop</figcaption></figure>
+    <figure><div class="sticker" data-name="check"><div class="stage"></div></div><figcaption>Check</figcaption></figure>
+  </div>
+  <p>Hover over or click a sticker to make it pop. They lean toward your cursor. If your system is set to reduce motion, they stay still.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js"></script>
+<script>
+{
+const DATA = /*DATA*/{};
+const IDLE = [0, 180], HOVER = [180, 240];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const springs = [];
+
+document.querySelectorAll(".sticker").forEach((el, n) => {
+  const stage = el.querySelector(".stage");
+  const anim = lottie.loadAnimation({ container: stage, renderer: "svg", loop: true, autoplay: false, animationData: DATA[el.dataset.name] });
+  anim.addEventListener("DOMLoaded", () => {
+    if (still) return anim.goToAndStop(0, true);
+    anim.playSegments(IDLE, true);
+    anim.goToAndPlay(n * 45, true); // stagger, so the four never bob in step
+  });
+  if (still) return;
+  const pop = () => {
+    anim.loop = false;
+    anim.playSegments(HOVER, true); // restarts even mid-pop
+  };
+  el.addEventListener("mouseenter", pop);
+  el.addEventListener("click", pop);
+  anim.addEventListener("complete", () => {
+    anim.loop = true;
+    anim.playSegments(IDLE, true);
+  });
+  springs.push({ el, stage, p: [0, 0, 0], v: [0, 0, 0], goal: [0, 0, 0] });
+});
+
+// Lean toward the cursor on a spring: x, y in px, rotation in degrees from the horizontal pull.
+addEventListener("pointermove", (e) => {
+  for (const s of springs) {
+    const b = s.el.getBoundingClientRect(), lim = b.width * 0.1;
+    const pull = (d) => Math.max(-lim, Math.min(lim, d * 0.08));
+    const x = pull(e.clientX - b.left - b.width / 2);
+    s.goal = [x, pull(e.clientY - b.top - b.height / 2), x * 0.4];
+  }
+});
+document.documentElement.addEventListener("mouseleave", () => springs.forEach((s) => (s.goal = [0, 0, 0])));
+
+function tick() {
+  for (const s of springs) {
+    for (let i = 0; i < 3; i++) {
+      s.v[i] = (s.v[i] + (s.goal[i] - s.p[i]) * 0.08) * 0.82;
+      s.p[i] += s.v[i];
+    }
+    s.stage.style.transform = `translate(${s.p[0]}px, ${s.p[1]}px) rotate(${s.p[2]}deg)`;
+  }
+  requestAnimationFrame(tick);
+}
+if (springs.length) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { Sticker } from "@/components/sticker";
+import { LottieSticker } from "@/components/lottie-sticker";
 import Image from "next/image";
 import bg from "../../../public/hero/Futuristic Blue Spline and Glass Star.png";
 
@@ -14,10 +14,10 @@ export function Hero() {
         <h1 className="display text-[clamp(8rem,1rem+26vw,29rem)] leading-[0.8]">
           Rohan<span className="sr-only"> Sunwar, product-minded engineer</span>
         </h1>
-        <Sticker name="rocket" float className="absolute -left-[8%] -top-[12%] w-[15%]" />
-        <Sticker name="smiley" float className="absolute left-[48%] top-[4%] w-[14%] [animation-delay:-1s]" />
-        <Sticker name="laptop" float className="absolute -right-[11%] top-[44%] w-[17%] [animation-delay:-2s]" />
-        <Sticker name="check" float className="absolute -left-[6%] -bottom-[8%] w-[13%] [animation-delay:-3s]" />
+        <LottieSticker name="rocket" className="absolute -left-[8%] -top-[12%] w-[15%]" />
+        <LottieSticker name="smiley" phase={45} className="absolute left-[48%] top-[4%] w-[14%]" />
+        <LottieSticker name="laptop" phase={90} className="absolute -right-[11%] top-[44%] w-[17%]" />
+        <LottieSticker name="check" phase={135} className="absolute -left-[6%] -bottom-[8%] w-[13%]" />
       </div>
 
       <p aria-hidden className="relative mt-6 text-center text-[clamp(1.75rem,1rem+2.6vw,3.25rem)] font-medium tracking-[-0.02em]">
