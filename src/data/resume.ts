@@ -49,9 +49,9 @@ export const DATA: {
   timezone: "Asia/Kolkata",
   headline: ["Product-minded", "engineer"],
   intro:
-    "2+ years shipping production platforms for enterprise and government users — now moving into product.",
+    "2+ years shipping production platforms for enterprise and government users, now moving into product.",
   summary:
-    "I've spent 2+ years shipping the systems operations depend on — integrations, payments, data pipelines and internal tools — and I'm taking that into product management.",
+    "I've spent 2+ years shipping the systems operations depend on (integrations, payments, data pipelines and internal tools), and I'm taking that into product management.",
   description:
     "Product-minded engineer moving into product management. 2+ years shipping platforms, integrations and marketplaces for enterprise and government users.",
   email: "rohansunwar5@gmail.com",
